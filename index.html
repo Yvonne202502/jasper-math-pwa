@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasper Math 100</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+<img
+  src="batman-logo.png"
+  alt="Batman Logo"
+  class="bat-logo"
+/>
+      <div>
+        <h1>JJ 100数字大冒险</h1>
+        <p>挑战数学，拯救世界！</p>
+      </div>
+    </header>
+
+    <section id="setup" class="card">
+      <h2>开始设置</h2>
+<div class="level-select">
+  <h3>选择冒险关卡</h3>
+
+  <button type="button" class="level-btn" onclick="selectLevel(1)">
+    🟡 第1关：哥谭小学
+  </button>
+
+  <button type="button" class="level-btn" onclick="selectLevel(2)">
+    🦇 第2关：蝙蝠洞训练
+  </button>
+
+  <button type="button" class="level-btn" onclick="selectLevel(3)">
+    🧪 第3关：阿卡姆挑战
+  </button>
+
+  <button type="button" class="level-btn" onclick="selectLevel(4)">
+    🌃 第4关：高谭守护者
+  </button>
+    </div>
+      <label>选择题型</label>
+      <div class="choice-grid">
+        <label><input type="checkbox" value="+" class="op" checked /> 加法</label>
+        <label><input type="checkbox" value="-" class="op" checked /> 减法</label>
+        <label><input type="checkbox" value="×" class="op" /> 乘法</label>
+        <label><input type="checkbox" value="÷" class="op" /> 除法</label>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="minNumber">最小数字</label>
+          <input id="minNumber" type="number" value="0" min="0" max="100" />
+        </div>
+        <div>
+          <label for="maxNumber">最大数字</label>
+          <input id="maxNumber" type="number" value="100" min="1" max="100" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="questionCount">题目数量</label>
+          <input id="questionCount" type="number" value="10" min="1" max="100" />
+        </div>
+        <div>
+          <label for="numberCount">几个数字连算</label>
+          <select id="numberCount">
+            <option value="2">2个数字</option>
+            <option value="3">3个数字</option>
+            <option value="4">4个数字</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary">开始练习</button>
+    </section>
+
+    <section id="quiz" class="card hidden">
+      <div class="quiz-actions">
+    <button id="backToSetupBtn" type="button" class="secondary-btn">← 返回设置</button>
+  </div>
+     <div class="top-bar">
+  <span id="progress">第 1 / 10 题</span>
+  <span id="score">得分：0</span>
+  <span id="stars">⭐ 星星：0</span>
+      </div>
+
+      <div id="question" class="question">12 + 8 = ?</div>
+
+      <input id="answer" class="answer" type="number" placeholder="输入答案" />
+      <button id="submitBtn" class="primary">提交答案</button>
+      <button id="nextBtn" class="secondary hidden">下一题</button>
+
+      <p id="feedback" class="feedback"></p>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>练习完成</h2>
+      <p id="finalScore" class="big-text"></p>
+      <button id="restartBtn" class="primary">再练一次</button>
+    </section>
+
+    <section class="card mistake-card">
+      <h2>错题本</h2>
+      <p>错题数量：<strong id="mistakeCount">0</strong> / 10</p>
+      <p class="small">攒够10题后，可以点击“错题专项练习”。</p>
+      <button id="practiceMistakesBtn" class="secondary" disabled>错题专项练习</button>
+      <button id="clearMistakesBtn" class="danger">清空错题</button>
+      <ul id="mistakeList"></ul>
+    </section>
+  </div>
+
+  <div id="celebration" class="celebration hidden">
+    <div class="fireworks"></div>
+    <div class="celebration-card">
+      <div class="bat-hero big">
+        <div class="ears"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="cape"></div>
+        <div class="body">🏆</div>
+      </div>
+      <h2>太棒了！全对！</h2>
+      <p>小蝙蝠英雄为 Jasper 庆祝！</p>
+      <button id="closeCelebrationBtn" class="primary">继续</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
